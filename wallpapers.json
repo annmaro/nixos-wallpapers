@@ -1,7 +1,61 @@
 {
   "baseUrl": "https://pub-d0ecfdc15b434bff8362a4876c6f6b63.r2.dev",
-  "generatedAt": "2026-12-02T22:49:55Z",
+  "generatedAt": "2026-12-02T23:08:09Z",
   "wallpapers": [
+    {
+      "key": "catppuccinMocha.jpg",
+      "name": "catppuccinMocha.jpg",
+      "category": "",
+      "size": 138269
+    },
+    {
+      "key": "clouds_sky_fog_night_highway_dark_lights_tree.jpg",
+      "name": "clouds_sky_fog_night_highway_dark_lights_tree.jpg",
+      "category": "",
+      "size": 1486978
+    },
+    {
+      "key": "crane.png",
+      "name": "crane.png",
+      "category": "",
+      "size": 1686240
+    },
+    {
+      "key": "crane_light_star_rain_art_sky_blue.png",
+      "name": "crane_light_star_rain_art_sky_blue.png",
+      "category": "",
+      "size": 3074371
+    },
+    {
+      "key": "nix1.png",
+      "name": "nix1.png",
+      "category": "",
+      "size": 2152301
+    },
+    {
+      "key": "painting_sky_building_blue_brown_mountain.png",
+      "name": "painting_sky_building_blue_brown_mountain.png",
+      "category": "",
+      "size": 719760
+    },
+    {
+      "key": "people_field_abstract_mountain_forest_buildings_blue_green.jpg",
+      "name": "people_field_abstract_mountain_forest_buildings_blue_green.jpg",
+      "category": "",
+      "size": 1346266
+    },
+    {
+      "key": "pixel-galaxy.png",
+      "name": "pixel-galaxy.png",
+      "category": "",
+      "size": 7898743
+    },
+    {
+      "key": "polar_light_sky_night_purple_mountains_field_art_lake_forest_trees_stars_grass.png",
+      "name": "polar_light_sky_night_purple_mountains_field_art_lake_forest_trees_stars_grass.png",
+      "category": "",
+      "size": 5382722
+    },
     {
       "key": "road_evening_light_art_night_cars_mountains.jpg",
       "name": "road_evening_light_art_night_cars_mountains.jpg",
