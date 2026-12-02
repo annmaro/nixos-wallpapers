@@ -181,6 +181,7 @@ body {
 }
 
 .card-preview {
+  position: relative;
   display: block;
   width: 100%;
   padding: 0;
@@ -189,6 +190,29 @@ body {
   aspect-ratio: 16 / 10;
   cursor: zoom-in;
   overflow: hidden;
+}
+
+.media-badge {
+  position: absolute;
+  top: 0.6rem;
+  right: 0.6rem;
+  padding: 0.18rem 0.5rem;
+  border-radius: 6px;
+  background: rgba(15, 20, 28, 0.78);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  color: #fff;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+
+.preview-fallback {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  color: var(--text-muted);
+  font-size: 0.85rem;
 }
 
 .card-preview img {

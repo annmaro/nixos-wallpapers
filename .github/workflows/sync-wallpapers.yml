@@ -20,8 +20,11 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Install boto3
-        run: pip install --no-cache-dir boto3
+      - name: Install dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends ffmpeg
+          pip install --no-cache-dir boto3
 
       - name: Generate wallpapers.json from Cloudflare R2
         env:
@@ -32,14 +35,17 @@ jobs:
           R2_PUBLIC_URL: ${{ secrets.R2_PUBLIC_URL }}
         run: python scripts/sync_manifest.py
 
-      - name: Commit updated manifest
+      - name: Commit updated manifest and thumbnails
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          if git diff --quiet wallpapers.json; then
+          git add wallpapers.json
+          if [ -d thumbs ]; then
+            git add thumbs
+          fi
+          if git diff --cached --quiet; then
             echo "No wallpaper changes detected."
             exit 0
           fi
-          git add wallpapers.json
           git commit -m "chore: sync wallpapers.json from R2"
           git push

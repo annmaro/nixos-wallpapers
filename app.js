@@ -44,6 +44,12 @@ function buildObjectUrl(key) {
   return `${base}/${encodedKey}`;
 }
 
+function getPreviewUrl(item) {
+  if (item.thumb) return item.thumb;
+  if (item.type === "video") return "";
+  return buildObjectUrl(item.key);
+}
+
 async function downloadWallpaper(item, button) {
   const url = buildObjectUrl(item.key);
   const originalLabel = button.textContent;
@@ -143,12 +149,27 @@ function renderGallery() {
     previewBtn.setAttribute("aria-label", `Preview ${item.name}`);
     previewBtn.addEventListener("click", () => openLightbox(index));
 
-    const img = document.createElement("img");
-    img.src = buildObjectUrl(item.key);
-    img.alt = item.name;
-    img.loading = "lazy";
-    img.decoding = "async";
-    previewBtn.appendChild(img);
+    const previewUrl = getPreviewUrl(item);
+    if (previewUrl) {
+      const img = document.createElement("img");
+      img.src = previewUrl;
+      img.alt = item.name;
+      img.loading = "lazy";
+      img.decoding = "async";
+      previewBtn.appendChild(img);
+    } else {
+      const fallback = document.createElement("span");
+      fallback.className = "preview-fallback";
+      fallback.textContent = "Video preview unavailable";
+      previewBtn.appendChild(fallback);
+    }
+
+    if (item.type === "video") {
+      const badge = document.createElement("span");
+      badge.className = "media-badge";
+      badge.textContent = "VIDEO";
+      previewBtn.appendChild(badge);
+    }
 
     const footer = document.createElement("div");
     footer.className = "card-footer";
@@ -163,7 +184,11 @@ function renderGallery() {
 
     const meta = document.createElement("p");
     meta.className = "card-meta";
-    const metaParts = [item.category || "root", formatBytes(item.size)].filter(Boolean);
+    const metaParts = [
+      item.type === "video" ? "video" : "",
+      item.category || "root",
+      formatBytes(item.size),
+    ].filter(Boolean);
     meta.textContent = metaParts.join(" · ");
 
     info.append(title, meta);
@@ -186,12 +211,17 @@ function updateLightbox() {
   const item = state.filtered[state.lightboxIndex];
   if (!item) return;
 
-  const url = buildObjectUrl(item.key);
-  els.lightboxImg.src = url;
+  const previewUrl = getPreviewUrl(item);
+  els.lightboxImg.src = previewUrl;
   els.lightboxImg.alt = item.name;
+  els.lightboxImg.hidden = !previewUrl;
   els.lightboxTitle.textContent = item.name;
 
-  const details = [item.category || "root", formatBytes(item.size)].filter(Boolean);
+  const details = [
+    item.type === "video" ? "video" : "",
+    item.category || "root",
+    formatBytes(item.size),
+  ].filter(Boolean);
   els.lightboxDetails.textContent = details.join(" · ");
 
   els.lightboxPrev.hidden = state.filtered.length <= 1;
