@@ -1,5 +1,114 @@
 {
   "baseUrl": "https://pub-d0ecfdc15b434bff8362a4876c6f6b63.r2.dev",
-  "generatedAt": null,
-  "wallpapers": []
+  "generatedAt": "2026-12-02T22:49:55Z",
+  "wallpapers": [
+    {
+      "key": "road_evening_light_art_night_cars_mountains.jpg",
+      "name": "road_evening_light_art_night_cars_mountains.jpg",
+      "category": "",
+      "size": 1703388
+    },
+    {
+      "key": "robot_parking_desert_cars_sky_person.jpg",
+      "name": "robot_parking_desert_cars_sky_person.jpg",
+      "category": "",
+      "size": 2481253
+    },
+    {
+      "key": "russia_sunset_buildings_clouds_beautiful_evening_night_sky.jpg",
+      "name": "russia_sunset_buildings_clouds_beautiful_evening_night_sky.jpg",
+      "category": "",
+      "size": 1261722
+    },
+    {
+      "key": "sakura_nature_japan_dark_white_tree.png",
+      "name": "sakura_nature_japan_dark_white_tree.png",
+      "category": "",
+      "size": 2181602
+    },
+    {
+      "key": "sand_dune_sunrise_sun_sky_dark_person.png",
+      "name": "sand_dune_sunrise_sun_sky_dark_person.png",
+      "category": "",
+      "size": 7420467
+    },
+    {
+      "key": "sea_sky_clouds_sand_beach_beacon_sunset_purple.jpg",
+      "name": "sea_sky_clouds_sand_beach_beacon_sunset_purple.jpg",
+      "category": "",
+      "size": 2133495
+    },
+    {
+      "key": "silhuouette_person_standing_dark_firefly_night.png",
+      "name": "silhuouette_person_standing_dark_firefly_night.png",
+      "category": "",
+      "size": 396379
+    },
+    {
+      "key": "sky_sun_tree_waterfall_mountains_water_clouds_rocks_hill_red_tokyo.png",
+      "name": "sky_sun_tree_waterfall_mountains_water_clouds_rocks_hill_red_tokyo.png",
+      "category": "",
+      "size": 11419635
+    },
+    {
+      "key": "sky_tree_grass_green_teal_building_lights.jpg",
+      "name": "sky_tree_grass_green_teal_building_lights.jpg",
+      "category": "",
+      "size": 7673658
+    },
+    {
+      "key": "snow_road_white_machines_robots_abstract_futuristic.jpg",
+      "name": "snow_road_white_machines_robots_abstract_futuristic.jpg",
+      "category": "",
+      "size": 346238
+    },
+    {
+      "key": "snow_tree_white_winter_sky.png",
+      "name": "snow_tree_white_winter_sky.png",
+      "category": "",
+      "size": 12546942
+    },
+    {
+      "key": "tall_buildings_blue_sky_field_trees_city.jpg",
+      "name": "tall_buildings_blue_sky_field_trees_city.jpg",
+      "category": "",
+      "size": 2525470
+    },
+    {
+      "key": "tiger_japan_china_white_art_eyes_abstract_minimalism_rage_angry_light_purple_blue.jpg",
+      "name": "tiger_japan_china_white_art_eyes_abstract_minimalism_rage_angry_light_purple_blue.jpg",
+      "category": "",
+      "size": 664264
+    },
+    {
+      "key": "tree_field_foggy_moon_clouds.jpg",
+      "name": "tree_field_foggy_moon_clouds.jpg",
+      "category": "",
+      "size": 1546626
+    },
+    {
+      "key": "trees_city_drawing_sunset_clouds_sky_birds_houses_evening.jpg",
+      "name": "trees_city_drawing_sunset_clouds_sky_birds_houses_evening.jpg",
+      "category": "",
+      "size": 1243644
+    },
+    {
+      "key": "undrwater_monsters_statues_face_water.png",
+      "name": "undrwater_monsters_statues_face_water.png",
+      "category": "",
+      "size": 2323511
+    },
+    {
+      "key": "waves_crashing_waves_on_the_ocean.jpg",
+      "name": "waves_crashing_waves_on_the_ocean.jpg",
+      "category": "",
+      "size": 1018043
+    },
+    {
+      "key": "woman_hair_blue_person_small_finger_eyes_snow_stars_bridge_rock_cliff_blade_runner_purple.png",
+      "name": "woman_hair_blue_person_small_finger_eyes_snow_stars_bridge_rock_cliff_blade_runner_purple.png",
+      "category": "",
+      "size": 7772050
+    }
+  ]
 }
