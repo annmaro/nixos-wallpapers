@@ -1,14 +1,18 @@
+const PAGE_SIZE = 24;
+
 const state = {
   baseUrl: "",
   wallpapers: [],
   filtered: [],
   activeCategory: "all",
   searchQuery: "",
+  currentPage: 1,
   lightboxIndex: -1,
 };
 
 const els = {
   gallery: document.getElementById("gallery"),
+  pagination: document.getElementById("pagination"),
   emptyState: document.getElementById("empty-state"),
   emptyMessage: document.getElementById("empty-message"),
   stats: document.getElementById("stats"),
@@ -95,6 +99,7 @@ function renderCategories() {
     btn.setAttribute("aria-pressed", String(state.activeCategory === category));
     btn.addEventListener("click", () => {
       state.activeCategory = category;
+      state.currentPage = 1;
       applyFilters();
     });
     els.categoryFilters.appendChild(btn);
@@ -113,8 +118,82 @@ function applyFilters() {
     return matchesCategory && matchesQuery;
   });
 
+  const totalPages = Math.max(1, Math.ceil(state.filtered.length / PAGE_SIZE));
+  if (state.currentPage > totalPages) state.currentPage = totalPages;
+
   renderCategories();
   renderGallery();
+}
+
+function goToPage(page) {
+  const totalPages = Math.max(1, Math.ceil(state.filtered.length / PAGE_SIZE));
+  const nextPage = Math.min(Math.max(1, page), totalPages);
+  if (nextPage === state.currentPage) return;
+
+  state.currentPage = nextPage;
+  renderGallery();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function getPageTokens(current, total) {
+  if (total <= 7) {
+    return Array.from({ length: total }, (_, i) => i + 1);
+  }
+  const tokens = [1];
+  if (current > 3) tokens.push("...");
+  const start = Math.max(2, current - 1);
+  const end = Math.min(total - 1, current + 1);
+  for (let p = start; p <= end; p += 1) tokens.push(p);
+  if (current < total - 2) tokens.push("...");
+  tokens.push(total);
+  return tokens;
+}
+
+function renderPagination(totalPages) {
+  els.pagination.replaceChildren();
+  if (totalPages <= 1) {
+    els.pagination.hidden = true;
+    return;
+  }
+
+  els.pagination.hidden = false;
+
+  const prevBtn = document.createElement("button");
+  prevBtn.type = "button";
+  prevBtn.className = "page-btn";
+  prevBtn.textContent = "Previous";
+  prevBtn.disabled = state.currentPage <= 1;
+  prevBtn.addEventListener("click", () => goToPage(state.currentPage - 1));
+  els.pagination.appendChild(prevBtn);
+
+  for (const token of getPageTokens(state.currentPage, totalPages)) {
+    if (token === "...") {
+      const ellipsis = document.createElement("span");
+      ellipsis.className = "page-ellipsis";
+      ellipsis.textContent = "…";
+      ellipsis.setAttribute("aria-hidden", "true");
+      els.pagination.appendChild(ellipsis);
+      continue;
+    }
+
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "page-btn";
+    btn.textContent = String(token);
+    if (token === state.currentPage) {
+      btn.setAttribute("aria-current", "page");
+    }
+    btn.addEventListener("click", () => goToPage(token));
+    els.pagination.appendChild(btn);
+  }
+
+  const nextBtn = document.createElement("button");
+  nextBtn.type = "button";
+  nextBtn.className = "page-btn";
+  nextBtn.textContent = "Next";
+  nextBtn.disabled = state.currentPage >= totalPages;
+  nextBtn.addEventListener("click", () => goToPage(state.currentPage + 1));
+  els.pagination.appendChild(nextBtn);
 }
 
 function renderGallery() {
@@ -122,15 +201,16 @@ function renderGallery() {
 
   if (state.wallpapers.length === 0) {
     els.stats.textContent = "0 wallpapers";
+    els.pagination.hidden = true;
     els.emptyState.hidden = false;
     els.emptyMessage.textContent =
       "No wallpapers in wallpapers.json yet. Run the Sync Wallpapers GitHub Action to populate from Cloudflare R2.";
     return;
   }
 
-  els.stats.textContent = `${state.filtered.length} of ${state.wallpapers.length} wallpapers`;
-
   if (state.filtered.length === 0) {
+    els.stats.textContent = `0 of ${state.wallpapers.length} wallpapers`;
+    els.pagination.hidden = true;
     els.emptyState.hidden = false;
     els.emptyMessage.textContent = "Try adjusting your search or category filter.";
     return;
@@ -138,8 +218,20 @@ function renderGallery() {
 
   els.emptyState.hidden = true;
 
+  const totalPages = Math.max(1, Math.ceil(state.filtered.length / PAGE_SIZE));
+  const startIndex = (state.currentPage - 1) * PAGE_SIZE;
+  const pageItems = state.filtered.slice(startIndex, startIndex + PAGE_SIZE);
+  const rangeStart = startIndex + 1;
+  const rangeEnd = startIndex + pageItems.length;
+
+  els.stats.textContent =
+    state.filtered.length > PAGE_SIZE
+      ? `Showing ${rangeStart}–${rangeEnd} of ${state.filtered.length} wallpapers`
+      : `${state.filtered.length} of ${state.wallpapers.length} wallpapers`;
+
   const fragment = document.createDocumentFragment();
-  state.filtered.forEach((item, index) => {
+  pageItems.forEach((item, localIndex) => {
+    const filteredIndex = startIndex + localIndex;
     const card = document.createElement("article");
     card.className = "card";
 
@@ -147,7 +239,7 @@ function renderGallery() {
     previewBtn.type = "button";
     previewBtn.className = "card-preview";
     previewBtn.setAttribute("aria-label", `Preview ${item.name}`);
-    previewBtn.addEventListener("click", () => openLightbox(index));
+    previewBtn.addEventListener("click", () => openLightbox(filteredIndex));
 
     const previewUrl = getPreviewUrl(item);
     if (previewUrl) {
@@ -205,6 +297,7 @@ function renderGallery() {
   });
 
   els.gallery.appendChild(fragment);
+  renderPagination(totalPages);
 }
 
 function updateLightbox() {
@@ -261,6 +354,7 @@ function initTheme() {
 function bindEvents() {
   els.searchInput.addEventListener("input", (e) => {
     state.searchQuery = e.target.value;
+    state.currentPage = 1;
     applyFilters();
   });
 
