@@ -1,167 +1,216 @@
 {
   "baseUrl": "https://pub-d0ecfdc15b434bff8362a4876c6f6b63.r2.dev",
-  "generatedAt": "2026-12-02T23:08:09Z",
+  "generatedAt": "2026-12-02T23:21:00Z",
   "wallpapers": [
     {
       "key": "catppuccinMocha.jpg",
       "name": "catppuccinMocha.jpg",
       "category": "",
+      "type": "image",
       "size": 138269
     },
     {
       "key": "clouds_sky_fog_night_highway_dark_lights_tree.jpg",
       "name": "clouds_sky_fog_night_highway_dark_lights_tree.jpg",
       "category": "",
+      "type": "image",
       "size": 1486978
     },
     {
       "key": "crane.png",
       "name": "crane.png",
       "category": "",
+      "type": "image",
       "size": 1686240
     },
     {
       "key": "crane_light_star_rain_art_sky_blue.png",
       "name": "crane_light_star_rain_art_sky_blue.png",
       "category": "",
+      "type": "image",
       "size": 3074371
+    },
+    {
+      "key": "gruvbox_2.png",
+      "name": "gruvbox_2.png",
+      "category": "",
+      "type": "image",
+      "size": 151646
     },
     {
       "key": "nix1.png",
       "name": "nix1.png",
       "category": "",
+      "type": "image",
       "size": 2152301
+    },
+    {
+      "key": "output.mp4",
+      "name": "output.mp4",
+      "category": "",
+      "type": "video",
+      "size": 8338617,
+      "thumb": "thumbs/eac7f03c8de9cfb4.webp"
     },
     {
       "key": "painting_sky_building_blue_brown_mountain.png",
       "name": "painting_sky_building_blue_brown_mountain.png",
       "category": "",
+      "type": "image",
       "size": 719760
     },
     {
       "key": "people_field_abstract_mountain_forest_buildings_blue_green.jpg",
       "name": "people_field_abstract_mountain_forest_buildings_blue_green.jpg",
       "category": "",
+      "type": "image",
       "size": 1346266
     },
     {
       "key": "pixel-galaxy.png",
       "name": "pixel-galaxy.png",
       "category": "",
+      "type": "image",
       "size": 7898743
     },
     {
       "key": "polar_light_sky_night_purple_mountains_field_art_lake_forest_trees_stars_grass.png",
       "name": "polar_light_sky_night_purple_mountains_field_art_lake_forest_trees_stars_grass.png",
       "category": "",
+      "type": "image",
       "size": 5382722
     },
     {
       "key": "road_evening_light_art_night_cars_mountains.jpg",
       "name": "road_evening_light_art_night_cars_mountains.jpg",
       "category": "",
+      "type": "image",
       "size": 1703388
     },
     {
       "key": "robot_parking_desert_cars_sky_person.jpg",
       "name": "robot_parking_desert_cars_sky_person.jpg",
       "category": "",
+      "type": "image",
       "size": 2481253
     },
     {
       "key": "russia_sunset_buildings_clouds_beautiful_evening_night_sky.jpg",
       "name": "russia_sunset_buildings_clouds_beautiful_evening_night_sky.jpg",
       "category": "",
+      "type": "image",
       "size": 1261722
     },
     {
       "key": "sakura_nature_japan_dark_white_tree.png",
       "name": "sakura_nature_japan_dark_white_tree.png",
       "category": "",
+      "type": "image",
       "size": 2181602
     },
     {
       "key": "sand_dune_sunrise_sun_sky_dark_person.png",
       "name": "sand_dune_sunrise_sun_sky_dark_person.png",
       "category": "",
+      "type": "image",
       "size": 7420467
     },
     {
       "key": "sea_sky_clouds_sand_beach_beacon_sunset_purple.jpg",
       "name": "sea_sky_clouds_sand_beach_beacon_sunset_purple.jpg",
       "category": "",
+      "type": "image",
       "size": 2133495
     },
     {
       "key": "silhuouette_person_standing_dark_firefly_night.png",
       "name": "silhuouette_person_standing_dark_firefly_night.png",
       "category": "",
+      "type": "image",
       "size": 396379
     },
     {
       "key": "sky_sun_tree_waterfall_mountains_water_clouds_rocks_hill_red_tokyo.png",
       "name": "sky_sun_tree_waterfall_mountains_water_clouds_rocks_hill_red_tokyo.png",
       "category": "",
+      "type": "image",
       "size": 11419635
     },
     {
       "key": "sky_tree_grass_green_teal_building_lights.jpg",
       "name": "sky_tree_grass_green_teal_building_lights.jpg",
       "category": "",
+      "type": "image",
       "size": 7673658
     },
     {
       "key": "snow_road_white_machines_robots_abstract_futuristic.jpg",
       "name": "snow_road_white_machines_robots_abstract_futuristic.jpg",
       "category": "",
+      "type": "image",
       "size": 346238
     },
     {
       "key": "snow_tree_white_winter_sky.png",
       "name": "snow_tree_white_winter_sky.png",
       "category": "",
+      "type": "image",
       "size": 12546942
     },
     {
       "key": "tall_buildings_blue_sky_field_trees_city.jpg",
       "name": "tall_buildings_blue_sky_field_trees_city.jpg",
       "category": "",
+      "type": "image",
       "size": 2525470
     },
     {
       "key": "tiger_japan_china_white_art_eyes_abstract_minimalism_rage_angry_light_purple_blue.jpg",
       "name": "tiger_japan_china_white_art_eyes_abstract_minimalism_rage_angry_light_purple_blue.jpg",
       "category": "",
+      "type": "image",
       "size": 664264
+    },
+    {
+      "key": "tree.jpg",
+      "name": "tree.jpg",
+      "category": "",
+      "type": "image",
+      "size": 282650
     },
     {
       "key": "tree_field_foggy_moon_clouds.jpg",
       "name": "tree_field_foggy_moon_clouds.jpg",
       "category": "",
+      "type": "image",
       "size": 1546626
     },
     {
       "key": "trees_city_drawing_sunset_clouds_sky_birds_houses_evening.jpg",
       "name": "trees_city_drawing_sunset_clouds_sky_birds_houses_evening.jpg",
       "category": "",
+      "type": "image",
       "size": 1243644
     },
     {
       "key": "undrwater_monsters_statues_face_water.png",
       "name": "undrwater_monsters_statues_face_water.png",
       "category": "",
+      "type": "image",
       "size": 2323511
     },
     {
       "key": "waves_crashing_waves_on_the_ocean.jpg",
       "name": "waves_crashing_waves_on_the_ocean.jpg",
       "category": "",
+      "type": "image",
       "size": 1018043
     },
     {
       "key": "woman_hair_blue_person_small_finger_eyes_snow_stars_bridge_rock_cliff_blade_runner_purple.png",
       "name": "woman_hair_blue_person_small_finger_eyes_snow_stars_bridge_rock_cliff_blade_runner_purple.png",
       "category": "",
+      "type": "image",
       "size": 7772050
     }
   ]
